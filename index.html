@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/index.js"></script>
+</head>
+
+<body>
+    <script>
+        adicionarTagABody(crearTagConTexto('h1', 'Guía Definitiva: HTML'));
+        adicionarTagABody(crearTagConTexto('p', 'Seleccione un ejercicio para practicar las etiquetas solicitadas en clase.'));
+        adicionarTagABody(crearTagConTexto('h2', 'Ejercicios'));
+
+        const ejercicios = [
+            { texto: 'Ejercicio #1', ruta: 'html/ejercicio1.html' },
+            { texto: 'Ejercicio #3', ruta: 'html/ejercicio3.html' },
+            { texto: 'Ejercicio #4', ruta: 'html/ejercicio4.html' }
+        ];
+
+        const lista = document.createElement('ul');
+
+        ejercicios.forEach(ej => {
+            const li = document.createElement('li');
+            const link = crearTagConTexto('a', ej.texto);
+            link.href = ej.ruta;
+            li.appendChild(link);
+            lista.appendChild(li);
+        });
+
+        adicionarTagABody(lista);
+    </script>
+
+
+</body>
+
+</html>
